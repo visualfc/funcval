@@ -23,7 +23,7 @@ var (
 func Get(fn interface{}) (fv *FuncVal, makefunc int) {
 	v := (*eface)(unsafe.Pointer(&fn))
 	fv = (*FuncVal)(v.word)
-	for fv.Fn == dummy {
+	for fv != nil && fv.Fn == dummy {
 		impl := (*makeFuncImpl)(unsafe.Pointer(fv))
 		fv = *(**FuncVal)(unsafe.Pointer(&impl.fn))
 		makefunc++
