@@ -96,3 +96,13 @@ func TestMakeFuncByMakeFunc(t *testing.T) {
 		t.Fatalf("error call %v", r)
 	}
 }
+
+func TestMakeFuncNilImplementation(t *testing.T) {
+	if !funcval.IsSupport {
+		t.Skip("unsupported target")
+	}
+	v := reflect.MakeFunc(reflect.TypeOf(func() {}), nil)
+	if fv, wrappers := funcval.Get(v.Interface()); fv != nil || wrappers != 1 {
+		t.Fatalf("Get = (%v, %d), want (nil, 1)", fv, wrappers)
+	}
+}
