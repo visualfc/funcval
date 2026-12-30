@@ -3,6 +3,6 @@
 
 package funcval
 
-const (
-	IsSupport = false
-)
+import "runtime"
+
+const IsSupport = runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64"
