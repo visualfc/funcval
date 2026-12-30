@@ -5,4 +5,4 @@ package funcval
 
 import "runtime"
 
-const IsSupport = runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
+const IsSupport = runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64"
