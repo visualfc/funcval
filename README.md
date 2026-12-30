@@ -3,6 +3,16 @@ golang runtime funcval extract
 
 [![Go](https://github.com/visualfc/funcval/workflows/Go/badge.svg)](https://github.com/visualfc/funcval/actions/workflows/go.yml)
 
+### Compiler support
+
+`IsSupport` reports support for `Get` with the gc compiler and with LLGo on
+`darwin/arm64`. The LLGo path uses the existing decoder and was tested with
+LLGo dev `2f6bfe17322b` at `-O0` and `-O2`. Other LLGo targets remain disabled.
+
+`Get` returns the entry of the supplied function value after unwrapping
+`reflect.MakeFunc`. Separate method-value expressions can have different entry
+addresses. The layout of captured data depends on the compiler and function.
+
 ### extract closure env variable
 
 _func Get(fn interface{}) (fv *FuncVal, makefunc int)_

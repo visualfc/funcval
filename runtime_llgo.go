@@ -3,6 +3,6 @@
 
 package funcval
 
-const (
-	IsSupport = false
-)
+import "runtime"
+
+const IsSupport = runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
