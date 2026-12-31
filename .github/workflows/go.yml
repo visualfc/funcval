@@ -10,7 +10,7 @@ jobs:
   Test-MacOS:
     strategy:
       matrix:
-        go-version: [1.21.x, 1.22.x, 1.23.x, 1.24.x, 1.25.x, 1.26.x]
+        go-version: [1.21.x, 1.22.x, 1.23.x, 1.24.x, 1.25.x, 1.26.x, 1.28.0-rc.1]
     runs-on: macos-latest
     steps:
     - uses: actions/checkout@v6
@@ -33,7 +33,7 @@ jobs:
   Test-Linux:
     strategy:
       matrix:
-        go-version: [1.21.x, 1.22.x, 1.23.x, 1.24.x, 1.25.x, 1.26.x]
+        go-version: [1.21.x, 1.22.x, 1.23.x, 1.24.x, 1.25.x, 1.26.x, 1.28.0-rc.1]
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
@@ -55,7 +55,7 @@ jobs:
   Test-Windows:
     strategy:
       matrix:
-        go-version: [1.21.x, 1.22.x, 1.23.x, 1.24.x, 1.25.x, 1.26.x]
+        go-version: [1.21.x, 1.22.x, 1.23.x, 1.24.x, 1.25.x, 1.26.x, 1.28.0-rc.1]
     runs-on: windows-latest
     steps:
     - uses: actions/checkout@v6
@@ -75,3 +75,27 @@ jobs:
       run: |
         set GOARCH=386 
         go test -v .
+
+  Test-WebAssembly:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-go@v6
+      with:
+        go-version: '1.28.0-rc.1'
+
+    - name: Test js/wasm
+      run: GOOS=js GOARCH=wasm go test -v -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./...
+
+    - uses: bytecodealliance/actions/wasmtime/setup@v1
+      with:
+        version: v47.0.2
+
+    - name: Test WASI targets
+      env:
+        GOOS: wasip1
+        GOWASIRUNTIME: wasmtime
+      run: |
+        for arch in wasm wasm32; do
+          GOARCH="$arch" go test -v -exec="$(go env GOROOT)/lib/wasm/go_wasip1_${arch}_exec" ./...
+        done

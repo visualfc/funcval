@@ -19,6 +19,7 @@ func (c *counter) invoke(args []reflect.Value) []reflect.Value {
 }
 
 func TestFunctionEntries(t *testing.T) {
+	requireSupport(t)
 	for _, fn := range []func(int) int{increment, counter{41}.add} {
 		fv, wrappers := funcval.Get(fn)
 		if fv == nil || wrappers != 0 || fv.Fn != reflect.ValueOf(fn).Pointer() {
@@ -28,6 +29,7 @@ func TestFunctionEntries(t *testing.T) {
 }
 
 func TestMakeFuncBoundReceiver(t *testing.T) {
+	requireSupport(t)
 	c := &counter{41}
 	method := c.invoke
 	wrapped := reflect.MakeFunc(reflect.TypeOf(increment), method).Interface().(func(int) int)

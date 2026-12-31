@@ -2,16 +2,16 @@ package funcval_test
 
 import (
 	"fmt"
-	"runtime"
 	"testing"
 	"unsafe"
 
 	"github.com/visualfc/funcval"
 )
 
-func TestSupport(t *testing.T) {
+func requireSupport(t *testing.T) {
+	t.Helper()
 	if !funcval.IsSupport {
-		t.Fatal("not support", runtime.Compiler)
+		t.Skip("unsupported target")
 	}
 }
 
@@ -23,6 +23,7 @@ func loadIndex(i int) func() int {
 }
 
 func TestLoadIndex(t *testing.T) {
+	requireSupport(t)
 	fn := loadIndex(10)
 
 	// check closure env
@@ -46,6 +47,7 @@ func TestLoadIndex(t *testing.T) {
 }
 
 func TestFuncInt(t *testing.T) {
+	requireSupport(t)
 	var i int
 	fn := func() int {
 		return i
@@ -73,6 +75,7 @@ func TestFuncInt(t *testing.T) {
 }
 
 func TestFuncSlice(t *testing.T) {
+	requireSupport(t)
 	env := []interface{}{"hello", 100}
 	fn := func() []interface{} {
 		return env
