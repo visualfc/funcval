@@ -6,5 +6,6 @@ package funcval
 import "runtime"
 
 const (
-	IsSupport = runtime.Compiler == "gc"
+	// On wasm32 the first word holds an indirect-call handle.
+	IsSupport = runtime.Compiler == "gc" && runtime.GOARCH != "wasm32"
 )

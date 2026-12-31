@@ -10,6 +10,7 @@ import (
 )
 
 func TestMakeFuncInt(t *testing.T) {
+	requireSupport(t)
 	var i int
 	fn := func([]reflect.Value) []reflect.Value {
 		return []reflect.Value{reflect.ValueOf(i)}
@@ -38,6 +39,7 @@ func TestMakeFuncInt(t *testing.T) {
 }
 
 func TestMakeFuncSlice(t *testing.T) {
+	requireSupport(t)
 	env := []interface{}{"hello", 100}
 	fn := func([]reflect.Value) []reflect.Value {
 		return []reflect.Value{reflect.ValueOf(env)}
@@ -67,6 +69,7 @@ func TestMakeFuncSlice(t *testing.T) {
 }
 
 func TestMakeFuncByMakeFunc(t *testing.T) {
+	requireSupport(t)
 	env := []interface{}{"hello", 100}
 	fn := reflect.MakeFunc(reflect.TypeOf((*func([]reflect.Value) []reflect.Value)(nil)).Elem(),
 		func(args []reflect.Value) []reflect.Value {
@@ -98,9 +101,7 @@ func TestMakeFuncByMakeFunc(t *testing.T) {
 }
 
 func TestMakeFuncNilImplementation(t *testing.T) {
-	if !funcval.IsSupport {
-		t.Skip("unsupported target")
-	}
+	requireSupport(t)
 	v := reflect.MakeFunc(reflect.TypeOf(func() {}), nil)
 	if fv, wrappers := funcval.Get(v.Interface()); fv != nil || wrappers != 1 {
 		t.Fatalf("Get = (%v, %d), want (nil, 1)", fv, wrappers)

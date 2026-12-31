@@ -5,8 +5,13 @@ golang runtime funcval extract
 
 ### Compiler support
 
-`IsSupport` reports support for `Get` with the gc compiler and with LLGo on
-`amd64` and `arm64`, using the existing decoder. The LLGo check is based on
+`IsSupport` reports support for `Get` with the gc compiler on architectures other than
+`wasm32`. In Go 1.28rc1, `js/wasm` and `wasip1/wasm` pass the full test suite.
+On `wasip1/wasm32`, function values store an indirect-call handle where `Get`
+expects the entry address returned by `reflect.Value.Pointer()`. Check `IsSupport`
+before calling `Get` on a new target.
+
+LLGo support covers `amd64` and `arm64`. The LLGo check is based on
 `GOARCH`. The full test suite passed with LLGo dev `2f6bfe17322b` at `-O0` and
 `-O2` on `linux/amd64`, `linux/arm64`, and `darwin/arm64`. Other OS combinations
 on these architectures have not been verified.
