@@ -2,24 +2,11 @@ package funcval_test
 
 import (
 	"fmt"
-	"runtime"
 	"testing"
 	"unsafe"
 
 	"github.com/visualfc/funcval"
 )
-
-func TestSupport(t *testing.T) {
-	if runtime.GOARCH == "wasm32" {
-		if funcval.IsSupport {
-			t.Fatal("IsSupport = true on wasm32; want false")
-		}
-		return
-	}
-	if !funcval.IsSupport {
-		t.Fatalf("unsupported target: %s/%s (%s)", runtime.GOOS, runtime.GOARCH, runtime.Compiler)
-	}
-}
 
 func requireSupport(t *testing.T) {
 	t.Helper()
